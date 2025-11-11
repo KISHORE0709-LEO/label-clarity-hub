@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 const Index = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [analysisType, setAnalysisType] = useState<"generic" | "customized">("generic");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -21,7 +22,28 @@ const Index = () => {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    // Handle file upload logic here
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      setSelectedFile(files[0]);
+    }
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      setSelectedFile(files[0]);
+    }
+  };
+
+  const handleSampleImage = async () => {
+    try {
+      const response = await fetch('/sample-food-label.jpg');
+      const blob = await response.blob();
+      const file = new File([blob], 'sample-food-label.jpg', { type: 'image/jpeg' });
+      setSelectedFile(file);
+    } catch (error) {
+      console.error('Error loading sample image:', error);
+    }
   };
 
   return (
@@ -31,7 +53,7 @@ const Index = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 bg-gradient-hero rounded-lg flex items-center justify-center">
-              <Shield className="w-6 h-6 text-white" />
+              <Shield className="w-6 h-6 text-yellow" />
             </div>
             <span className="text-2xl font-bold bg-gradient-hero bg-clip-text text-transparent">
               FoodConnect
@@ -61,16 +83,16 @@ const Index = () => {
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
-              <Sparkles className="w-4 h-4 text-white" />
-              <span className="text-sm font-medium text-white">Powered by AI & FSSAI Verification</span>
+              <Sparkles className="w-4 h-4 text-yellow" />
+              <span className="text-sm font-medium text-yellow">Powered by AI & FSSAI Verification</span>
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-yellow mb-6 leading-tight">
               Know What You're <br />
-              <span className="text-white/90">Really Eating</span>
+              <span className="text-yellow/90">Really Eating</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-yellow/90 mb-12 max-w-2xl mx-auto">
               Upload any food package label and get instant AI-powered analysis of ingredients, 
               safety ratings, and personalized health insights in your language.
             </p>
@@ -142,10 +164,26 @@ const Index = () => {
                   </div>
 
                   <div className="w-full max-w-md">
-                    <Button size="lg" className="w-full bg-gradient-hero hover:opacity-90 text-white">
+                    <input
+                      type="file"
+                      id="file-upload"
+                      accept="image/*"
+                      onChange={handleFileSelect}
+                      className="hidden"
+                    />
+                    <Button 
+                      size="lg" 
+                      className="w-full bg-gradient-hero hover:opacity-90 text-yellow"
+                      onClick={() => document.getElementById('file-upload')?.click()}
+                    >
                       <FileText className="w-5 h-5 mr-2" />
                       Choose File
                     </Button>
+                    {selectedFile && (
+                      <p className="text-sm text-success mt-2 text-center">
+                        Selected: {selectedFile.name}
+                      </p>
+                    )}
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Supports JPG, PNG • Max 10MB
@@ -153,7 +191,11 @@ const Index = () => {
                 </div>
               </Card>
               
-              <Button variant="link" className="mt-4 text-white hover:text-white/80">
+              <Button 
+                variant="link" 
+                className="mt-4 text-yellow hover:text-yellow/80"
+                onClick={handleSampleImage}
+              >
                 Try with a sample image →
               </Button>
             </div>
@@ -247,7 +289,7 @@ const Index = () => {
             ].map((item, index) => (
               <div key={index} className="relative">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-16 h-16 bg-gradient-hero rounded-full flex items-center justify-center text-white font-bold text-xl mb-4">
+                  <div className="w-16 h-16 bg-gradient-hero rounded-full flex items-center justify-center text-yellow font-bold text-xl mb-4">
                     {item.step}
                   </div>
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -279,7 +321,7 @@ const Index = () => {
             <Card className="p-6 border-2 border-success hover:shadow-medium transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-gradient-safe rounded-full flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-white" />
+                  <CheckCircle className="w-6 h-6 text-yellow" />
                 </div>
                 <h3 className="font-bold text-xl text-success">Safe</h3>
               </div>
@@ -295,7 +337,7 @@ const Index = () => {
             <Card className="p-6 border-2 border-warning hover:shadow-medium transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-gradient-warning rounded-full flex items-center justify-center">
-                  <AlertTriangle className="w-6 h-6 text-white" />
+                  <AlertTriangle className="w-6 h-6 text-yellow" />
                 </div>
                 <h3 className="font-bold text-xl text-warning">Caution</h3>
               </div>
@@ -311,7 +353,7 @@ const Index = () => {
             <Card className="p-6 border-2 border-danger hover:shadow-medium transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-gradient-danger rounded-full flex items-center justify-center">
-                  <XCircle className="w-6 h-6 text-white" />
+                  <XCircle className="w-6 h-6 text-yellow" />
                 </div>
                 <h3 className="font-bold text-xl text-danger">Avoid</h3>
               </div>

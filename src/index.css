@@ -22,6 +22,10 @@ All colors MUST be HSL.
     --primary-foreground: 0 0% 100%;
     --primary-light: 190 75% 85%;
     
+    /* Yellow/Accent color */
+    --yellow: 48 96% 53%;
+    --yellow-foreground: 215 25% 15%;
+    
     /* Safe/success indicator */
     --success: 142 76% 36%;
     --success-foreground: 0 0% 100%;
