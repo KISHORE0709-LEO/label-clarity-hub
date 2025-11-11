@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Upload, Shield, Languages, Brain, CheckCircle, AlertTriangle, XCircle, Camera, FileText, Sparkles, Users, TrendingUp } from "lucide-react";
+import { Upload, Shield, Languages, Brain, CheckCircle, AlertTriangle, XCircle, FileText, Sparkles, Users, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const Index = () => {
   const [isDragging, setIsDragging] = useState(false);
+  const [analysisType, setAnalysisType] = useState<"generic" | "customized">("generic");
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -92,14 +95,56 @@ const Index = () => {
                       Drag & drop or click to upload a photo of any food package
                     </p>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
-                    <Button size="lg" className="flex-1 bg-gradient-hero hover:opacity-90 text-white">
+
+                  {/* Analysis Type Selection */}
+                  <div className="w-full max-w-md mb-6">
+                    <Label className="text-sm font-medium mb-3 block">Select Analysis Type</Label>
+                    <RadioGroup
+                      value={analysisType}
+                      onValueChange={(value) => setAnalysisType(value as "generic" | "customized")}
+                      className="grid grid-cols-2 gap-4"
+                    >
+                      <div>
+                        <RadioGroupItem
+                          value="generic"
+                          id="generic"
+                          className="peer sr-only"
+                        />
+                        <Label
+                          htmlFor="generic"
+                          className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-background p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
+                        >
+                          <Brain className="mb-2 h-6 w-6" />
+                          <span className="font-semibold">Generic</span>
+                          <span className="text-xs text-muted-foreground text-center mt-1">
+                            Standard ingredient analysis
+                          </span>
+                        </Label>
+                      </div>
+                      <div>
+                        <RadioGroupItem
+                          value="customized"
+                          id="customized"
+                          className="peer sr-only"
+                        />
+                        <Label
+                          htmlFor="customized"
+                          className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-background p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
+                        >
+                          <Shield className="mb-2 h-6 w-6" />
+                          <span className="font-semibold">Customized</span>
+                          <span className="text-xs text-muted-foreground text-center mt-1">
+                            Based on your health profile
+                          </span>
+                        </Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
+                  <div className="w-full max-w-md">
+                    <Button size="lg" className="w-full bg-gradient-hero hover:opacity-90 text-white">
                       <FileText className="w-5 h-5 mr-2" />
                       Choose File
-                    </Button>
-                    <Button size="lg" variant="outline" className="flex-1">
-                      <Camera className="w-5 h-5 mr-2" />
-                      Take Photo
                     </Button>
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -352,7 +397,6 @@ const Index = () => {
                 Upload Now
               </Button>
               <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-                <Camera className="w-5 h-5 mr-2" />
                 Try Demo
               </Button>
             </div>
